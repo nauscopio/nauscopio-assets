@@ -149,10 +149,12 @@
       }
       e.preventDefault();
       try{ history.replaceState(null,'',href); }catch(err){}
-      if(el.tagName!=='DETAILS'){
-        if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
-        try{ el.focus({preventScroll:true}); }catch(err){}
+      var focusTarget=el;
+      if(el.tagName==='DETAILS'){
+        focusTarget=el.querySelector(':scope > summary') || el;
       }
+      if(focusTarget===el && !el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
+      try{ focusTarget.focus({preventScroll:true}); }catch(err){}
       requestAnimationFrame(function(){
         try{ el.scrollIntoView({behavior:prefersReducedMotion()?'auto':'smooth', block:'start'}); }
         catch(err){ el.scrollIntoView(); }
