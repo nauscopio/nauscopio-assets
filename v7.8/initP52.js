@@ -553,8 +553,24 @@
     var lang=getLang(root); var tr=i18n[lang]||i18n.es;
     var isEs=(lang==='es'||lang==='ca');
     var homeUrl=isEs?'https://nauscopio.blogspot.com/p/portada.html':'https://nauscopio.blogspot.com/p/front-page.html';
-    var isHist=(document.body && document.body.classList.contains('historia')) || /historia|economia|economy|nazi|tarragona|pension/i.test(path);
-    var idxUrl=isHist ? (isEs?'https://nauscopio.blogspot.com/p/indice-de-historia-y-economia.html':'https://nauscopio.blogspot.com/p/index-history-and-economy.html') : (isEs?'https://nauscopio.blogspot.com/p/indice-informes-tecnicos.html':'https://nauscopio.blogspot.com/p/index-of-audio-technical-reports.html');
+    var histEs='https://nauscopio.blogspot.com/p/indice-de-historia-y-economia.html';
+    var histEn='https://nauscopio.blogspot.com/p/index-history-and-economy.html';
+    var bodyClasses=document.body && document.body.classList;
+    var isHist=(bodyClasses && (bodyClasses.contains('historia') || bodyClasses.contains('economy-page'))) ||
+      /historia|economia|economy|nazi|tarragona|pension/i.test(path);
+    // Las vistas previas de Blogger no llevan el slug ni la clase de la página publicada.
+    var route=document.querySelector('script#et-ruta[type="application/ld+json"]');
+    if(!isHist && route){
+      try{
+        var trail=JSON.parse(route.textContent);
+        isHist=trail && trail['@type']==='BreadcrumbList' && Array.isArray(trail.itemListElement) &&
+          trail.itemListElement.some(function(step){
+            return step && (step.position===2 || step.position==='2') &&
+              (step.item===histEs || step.item===histEn);
+          });
+      }catch(err){ /* Si el JSON no es válido, se conserva la clasificación anterior. */ }
+    }
+    var idxUrl=isHist ? (isEs?histEs:histEn) : (isEs?'https://nauscopio.blogspot.com/p/indice-informes-tecnicos.html':'https://nauscopio.blogspot.com/p/index-of-audio-technical-reports.html');
     var idxName=isHist?tr.histIdx:tr.audioIdx;
     var h1=root.querySelector('h1');
     var anchor=root.querySelector('.header')||h1;
