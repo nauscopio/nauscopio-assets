@@ -278,7 +278,7 @@
 :is(html.dark, html[data-theme="dark"], body.dark, body[data-theme="dark"]) #p52-report .indice-grid > .indice-card h3 a:focus-visible,
 #p52-report:not(.light) .indice-grid > .indice-card h3 a:focus-visible,
 #p52-report[data-theme="dark"] .indice-grid > .indice-card h3 a:focus-visible {
-  color: #0A7EA5 !important;
+  color: #005A9C !important;
 }
 #p52-report .indice-grid > .indice-card p,
 :is(html.dark, html[data-theme="dark"], body.dark, body[data-theme="dark"]) #p52-report .indice-grid > .indice-card p,
